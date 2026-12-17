@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Barbershop Barcode – панел за часовете</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0e10;--bone:#f1ece3;--paper:#f7f4ee;--mute:#6c665d;--red:#d4392e;--line:#0000001f;--smp:#ffe27a;--row:46px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"locl" 0}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;line-height:1.05;margin:0;letter-spacing:.02em}
+.wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
+.smp{background:var(--smp);color:#1a1500;border-radius:4px;padding:0 5px}
+.nosmp .smp{background:none;padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.demo{background:var(--smp);color:#1a1500;font-size:14px}
+.demo .wrap{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;padding:8px 0}
+.demo span{flex:1;min-width:200px}.demo b{font-weight:800}
+.demo a,.demo button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+header{background:var(--ink);color:var(--bone)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:14px 0;flex-wrap:wrap}
+.logo{font-family:Oswald,sans-serif;font-weight:700;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
+.logo small{font-size:12px;letter-spacing:.2em;color:#a59f94;font-weight:500;margin-left:10px}
+.tabs{display:flex;gap:4px;margin-left:auto}
+.tab{font:inherit;font-weight:700;font-size:15px;background:none;border:0;color:#a59f94;padding:8px 14px;border-radius:4px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--bone);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:800;font-size:14px;border-radius:4px;padding:9px 14px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}.btn.p:hover{background:#b82d24}
+.btn.q{border-color:var(--line);font-weight:700}
+main{padding:24px 0 60px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.bar h1{font-size:30px;margin-right:auto}
+.bar h1 small{display:block;font-family:Manrope,sans-serif;font-size:14px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--mute);margin-bottom:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.stat b{display:block;font-family:Oswald,sans-serif;font-size:34px;font-weight:600;line-height:1.1}
+.stat span{font-size:14px;color:var(--mute)}
+.stat.hot{background:var(--ink);color:var(--bone);border-color:var(--ink)}.stat.hot span{color:#a59f94}
+.cols{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px}
+.card>h2{font-size:17px;padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.card>h2 i{font-style:normal;background:var(--red);color:#fff;border-radius:99px;font-size:13px;padding:1px 9px;font-family:Manrope,sans-serif}
+
+/* график */
+.cal{display:grid;grid-template-columns:54px repeat(var(--n),1fr)}
+.cal .hd{padding:12px 10px;font-weight:800;font-size:14px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);text-align:center}
+.cal .hd:first-child{border-left:0}
+.gut,.col{position:relative;height:calc(var(--slots) * var(--row))}
+.gut span{position:absolute;right:8px;font-size:12px;color:var(--mute);transform:translateY(-50%);font-variant-numeric:tabular-nums}
+.col{border-left:1px solid var(--line);background:repeating-linear-gradient(#0000 0 calc(var(--row) - 1px),#00000012 calc(var(--row) - 1px) var(--row))}
+.col.closed{background:repeating-linear-gradient(135deg,#f1ece3 0 8px,#fff 8px 16px)}
+.ev{position:absolute;left:4px;right:4px;border-radius:4px;background:#f1ece3;border:0;border-left:4px solid var(--ink);padding:5px 8px;font:inherit;font-size:13px;line-height:1.25;text-align:left;cursor:pointer;overflow:hidden;color:var(--ink)}
+.ev b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev:hover,.ev.sel{background:var(--ink);color:var(--bone)}
+.ev.new{background:#fde9e6;border-left-color:var(--red)}.ev.new:hover,.ev.new.sel{background:var(--red);color:#fff}
+.ev.past{opacity:.5}
+.nowline{position:absolute;left:0;right:0;height:2px;background:var(--red);z-index:2;pointer-events:none}
+.nowline::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+
+.side>*+*{margin-top:18px}
+.req{padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.req:last-child{border:0}
+.req b{font-size:16px}.req p{margin:2px 0 10px;color:var(--mute)}
+.req div{display:flex;gap:8px;flex-wrap:wrap}
+.cols>*{min-width:0}
+.none{padding:18px;font-size:14px;color:var(--mute)}
+.det{padding:18px}
+.det h3{font-size:24px;margin-bottom:2px}
+.det dl{margin:14px 0;font-size:14px}
+.det dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.det dt{color:var(--mute)}.det dd{margin:0;font-weight:700;text-align:right}
+.det .act{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:2px 9px;background:#e7f3e6;color:#22622a}
+.pill.new{background:#fde9e6;color:#a3261d}.pill.cancelled{background:#eee;color:#666}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 18px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+td.n{font-variant-numeric:tabular-nums;font-weight:700}
+.msgs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.msg{padding:18px}.msg h3{font-size:18px;margin-bottom:4px}.msg>p{margin:0 0 14px;font-size:14px;color:var(--mute)}
+.sms{background:var(--paper);border-radius:14px 14px 14px 2px;padding:12px 14px;font-size:14px}
+.lead{max-width:720px;color:var(--mute);margin:0 0 18px}
+
+dialog{border:0;border-radius:8px;padding:24px;width:min(440px,calc(100% - 24px));box-shadow:0 30px 80px -20px #000a}
+dialog::backdrop{background:#0e0e1099}
+dialog h2{font-size:24px;margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+input,select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid #00000033;border-radius:4px;background:#fff}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:#b3261e;font-size:13px;font-weight:700;margin-top:8px}
+dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:900px){
+  .cols{grid-template-columns:1fr}.side{order:-1}
+  .stats{grid-template-columns:1fr 1fr}.msgs{grid-template-columns:1fr}
+  .tabs{margin-left:0;width:100%}.cal{grid-template-columns:44px repeat(var(--n),1fr)}
+  th,td{padding:10px 12px}
+}
+</style>
+</head>
+<body>
+<div class="demo"><div class="wrap">
+  <span><b>Демо на панела</b> · Часовете са примерни. Резервация, направена в демото на сайта, се появява тук.</span>
+  <a href="../index.html">← Всички материали</a>
+  <button type="button" data-toggle-smp>Скрий примерните полета</button>
+  <a href="../site/index.html#booking">Демо на сайта →</a>
+</div></div>
+
+<header><div class="wrap">
+  <div class="logo">Barcode<small>Панел</small></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="cal">График</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="svc">Услуги</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="msg">Напомняния</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div id="t-cal">
+    <div class="bar">
+      <h1><small id="dsub"></small><span id="dtitle"></span></h1>
+      <button class="btn q" id="prev" aria-label="Предишен ден">←</button>
+      <button class="btn q" id="today">Днес</button>
+      <button class="btn q" id="nextd" aria-label="Следващ ден">→</button>
+      <button class="btn p" id="new">+ Нов час</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="cols">
+      <div class="card"><div class="cal" id="cal"></div></div>
+      <div class="side">
+        <div class="card"><h2>Нови онлайн заявки <i id="pcount" hidden></i></h2><div id="pending"></div></div>
+        <div class="card"><h2>Избран час</h2><div id="detail"><p class="none">Натисни час в графика, за да видиш клиента и да го потвърдиш, отмениш или да му се обадиш.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="t-svc" hidden>
+    <div class="bar"><h1>Услуги и цени</h1></div>
+    <p class="lead">Оттук сменяш цена или времетраене и сайтът се обновява веднага. Цените са от твоя ценоразпис, времетраенето е <span class="smp">примерно</span>.</p>
+    <div class="card"><table><thead><tr><th>Услуга</th><th>Времетраене</th><th>Цена</th><th>В лева</th><th>Записва се</th></tr></thead><tbody id="svc"></tbody></table></div>
+  </div>
+
+  <div id="t-msg" hidden>
+    <div class="bar"><h1>Автоматични съобщения</h1></div>
+    <p class="lead">Системата ги праща сама по SMS или Viber. Ти не правиш нищо. Текстовете са <span class="smp">примерни</span> и се пишат с твоите думи.</p>
+    <div class="msgs">
+      <div class="card msg"><h3>Потвърждение</h3><p>Веднага след записване</p><div class="sms">Здравей, Иван! Часът ти в Barbershop Barcode е запазен за четвъртък, 15:30. Адрес: бул. Македония 6. За отказ: 088 533 3244.</div></div>
+      <div class="card msg"><h3>Напомняне</h3><p><span class="smp">2 часа</span> преди часа</p><div class="sms">Иван, напомняме ти за часа днес в 15:30 в Barbershop Barcode. Ако не можеш да дойдеш, откажи от линка, за да освободим часа.</div></div>
+      <div class="card msg"><h3>Време е пак</h3><p><span class="smp">4 седмици</span> след последното посещение</p><div class="sms">Иван, мина месец от последната подстрижка. Запази следващия си час тук: [линк към сайта]</div></div>
+    </div>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="nf">
+    <h2>Нов час</h2>
+    <p style="margin:0;font-size:14px;color:var(--mute)">За клиент, който се обажда или идва на място. <span id="ndate"></span></p>
+    <div class="f2"><div><label for="n-name">Име</label><input id="n-name"></div><div><label for="n-phone">Телефон</label><input id="n-phone" type="tel"></div></div>
+    <label for="n-svc">Услуга</label><select id="n-svc"></select>
+    <div class="f2"><div><label for="n-barber">Бръснар</label><select id="n-barber"></select></div><div><label for="n-time">Час</label><select id="n-time"></select></div></div>
+    <div class="err" id="n-err"></div>
+    <div class="act"><button type="button" class="btn q" id="n-cancel">Затвори</button><button class="btn p" value="ok">Запиши часа</button></div>
+  </form>
+</dialog>
+
+<script src="../shared.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+let day = BC.todayKey(), sel = null;
+const names = b => b.services.map(i => BC.svc(i).name).join(' + ');
+const src = b => b.source === 'online' ? 'Онлайн' : 'По телефона';
+const stName = { confirmed: 'Потвърден', new: 'Нова заявка', cancelled: 'Отменен' };
+
+function shift(n) { const d = BC.parse(day); d.setDate(d.getDate() + n); day = BC.key(d); sel = null; render(); }
+
+function render() {
+  const d = BC.parse(day), all = BC.list(day), live = all.filter(b => b.status !== 'cancelled'), closed = d.getDay() === 0;
+  $('#dsub').textContent = day === BC.todayKey() ? 'Днес' : BC.DAYS[d.getDay()][0].toUpperCase() + BC.DAYS[d.getDay()].slice(1);
+  $('#dtitle').textContent = d.getDate() + ' ' + BC.MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  const total = (BC.CLOSE - BC.OPEN) / BC.STEP * BC.BARBERS.length, busy = live.reduce((a, b) => a + b.dur / BC.STEP, 0);
+  const rev = live.reduce((a, b) => a + BC.total(b.services).eur, 0), pend = BC.pending();
+  $('#stats').innerHTML = `<div class="stat"><b>${live.length}</b><span>часа за деня</span></div>
+    <div class="stat"><b>${rev} €</b><span>очакван оборот</span></div>
+    <div class="stat"><b>${closed ? 0 : Math.round(busy / total * 100)}%</b><span>запълнен график</span></div>
+    <div class="stat hot"><b>${pend.length}</b><span>нови онлайн заявки</span></div>`;
+
+  // график
+  const n = (BC.CLOSE - BC.OPEN) / BC.STEP, cal = $('#cal');
+  cal.style.setProperty('--n', BC.BARBERS.length); cal.style.setProperty('--slots', n);
+  const top = m => `calc(${(m - BC.OPEN) / BC.STEP} * var(--row))`;
+  const isToday = day === BC.todayKey(), now = BC.nowMin();
+  let h = '<div class="hd"></div>' + BC.BARBERS.map(b => `<div class="hd"><span class="smp">${b.name}</span></div>`).join('');
+  h += '<div class="gut">' + Array.from({ length: n / 2 + 1 }, (_, i) => `<span style="top:${top(BC.OPEN + i * 60)}">${BC.time(BC.OPEN + i * 60)}</span>`).join('') + '</div>';
+  BC.BARBERS.forEach(b => {
+    h += `<div class="col${closed ? ' closed' : ''}">` + live.filter(x => x.barber === b.id).map(x =>
+      `<button class="ev ${x.status}${x.id === sel ? ' sel' : ''}${(day < BC.todayKey() || isToday && x.start + x.dur <= now) ? ' past' : ''}" data-id="${x.id}" style="top:${top(x.start)};height:calc(${x.dur / BC.STEP} * var(--row) - 3px)"><b>${BC.time(x.start)} ${BC.esc(x.name)}</b>${names(x)}</button>`).join('')
+      + (isToday && now > BC.OPEN && now < BC.CLOSE ? `<div class="nowline" style="top:${top(now)}"></div>` : '') + '</div>';
+  });
+  cal.innerHTML = h;
+
+  // заявки
+  $('#pcount').hidden = !pend.length; $('#pcount').textContent = pend.length;
+  $('#pending').innerHTML = pend.length ? pend.map(b => `<div class="req"><b>${BC.esc(b.name)}</b> · ${BC.esc(b.phone)}<p>${names(b)} · ${BC.dayLabel(b.date, true)} в ${BC.time(b.start)} · ${BC.barber(b.barber).name}${b.note ? '<br>„' + BC.esc(b.note) + '“' : ''}</p>
+      <div><button class="btn p" data-set="confirmed" data-id="${b.id}">Потвърди</button><button class="btn q" data-set="cancelled" data-id="${b.id}">Откажи</button><button class="btn q" data-goto="${b.date}" data-id="${b.id}">Виж в графика</button></div></div>`).join('')
+    : `<p class="none">Няма чакащи заявки. <a href="../site/index.html#booking">Запази пробен час в демото на сайта</a> и той ще се появи тук.</p>`;
+
+  // детайли
+  const b = sel && all.find(x => x.id === sel);
+  $('#detail').innerHTML = !b ? `<p class="none">Натисни час в графика, за да видиш клиента и да го потвърдиш, отмениш или да му се обадиш.</p>` :
+    `<div class="det"><span class="pill ${b.status}">${stName[b.status]}</span><h3 style="margin-top:8px">${BC.esc(b.name)}</h3>
+    <dl><div><dt>Телефон</dt><dd>${BC.esc(b.phone)}</dd></div><div><dt>Услуга</dt><dd>${names(b)}</dd></div><div><dt>Час</dt><dd>${BC.time(b.start)}–${BC.time(b.start + b.dur)}</dd></div>
+    <div><dt>Бръснар</dt><dd>${BC.barber(b.barber).name}</dd></div><div><dt>Цена</dt><dd>${BC.total(b.services).eur} €</dd></div><div><dt>Записан</dt><dd>${src(b)}</dd></div>${b.note ? `<div><dt>Бележка</dt><dd>${BC.esc(b.note)}</dd></div>` : ''}</dl>
+    <div class="act">${b.status === 'new' ? `<button class="btn p" data-set="confirmed" data-id="${b.id}">Потвърди</button>` : ''}
+    ${b.status !== 'cancelled' ? `<button class="btn q" data-set="cancelled" data-id="${b.id}">Отмени часа</button>` : ''}</div></div>`;
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.tab) {
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+    ['cal', 'svc', 'msg'].forEach(k => $('#t-' + k).hidden = k !== t.dataset.tab); return;
+  }
+  if (t.dataset.set) { BC.setStatus(t.dataset.id, t.dataset.set); if (t.dataset.set === 'cancelled' && sel === t.dataset.id) sel = null; return render(); }
+  if (t.dataset.goto) { day = t.dataset.goto; sel = t.dataset.id; return render(); }
+  if (t.classList.contains('ev')) { sel = t.dataset.id; return render(); }
+  if (t.id === 'prev') return shift(-1);
+  if (t.id === 'nextd') return shift(1);
+  if (t.id === 'today') { day = BC.todayKey(); sel = null; return render(); }
+  if (t.id === 'new') return openNew();
+  if (t.id === 'n-cancel') return $('#dlg').close();
+});
+
+// нов час
+function fillTimes() {
+  const s = BC.svc($('#n-svc').value), list = BC.slots(day, BC.block(s.min), $('#n-barber').value);
+  $('#n-time').innerHTML = list.length ? list.map(x => `<option value="${x.start}">${BC.time(x.start)}</option>`).join('') : '<option value="">няма свободен час</option>';
+}
+function openNew() {
+  $('#ndate').textContent = 'Ден: ' + BC.dayLabel(day) + '.';
+  $('#n-svc').innerHTML = BC.SERVICES.filter(s => s.main).map(s => `<option value="${s.id}">${s.name} · ${s.eur} €</option>`).join('');
+  $('#n-barber').innerHTML = BC.BARBERS.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+  $('#n-name').value = ''; $('#n-phone').value = ''; $('#n-err').textContent = ''; fillTimes(); $('#dlg').showModal();
+}
+$('#n-svc').addEventListener('change', fillTimes); $('#n-barber').addEventListener('change', fillTimes);
+$('#nf').addEventListener('submit', e => {
+  const name = $('#n-name').value.trim(), t = $('#n-time').value;
+  if (!name || !t) { e.preventDefault(); $('#n-err').textContent = !name ? 'Напиши име на клиента.' : 'Няма свободен час за този ден. Избери друг бръснар или ден.'; return; }
+  const s = BC.svc($('#n-svc').value);
+  const b = BC.add({ date: day, start: +t, dur: BC.block(s.min), barber: $('#n-barber').value, services: [s.id], name: name, phone: $('#n-phone').value.trim() || '—', status: 'confirmed', source: 'phone' });
+  sel = b.id; render();
+});
+
+$('#svc').innerHTML = BC.SERVICES.map(s => `<tr><td><b>${s.name}</b></td><td class="n"><span class="smp">${s.min} мин</span></td><td class="n">${s.eur} €</td><td class="n">${s.bgn} лв</td><td>${s.main ? 'самостоятелно' : 'като добавка'}</td></tr>`).join('');
+render();
+setInterval(render, 60000);
+window.addEventListener('storage', render);
+</script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Barbershop Barcode – бръснарница в Пловдив · Запази час</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0e10;--coal:#17171a;--coal2:#202024;--bone:#f1ece3;--mute:#a59f94;--red:#d4392e;--blue:#2c4f93;--line:#ffffff1f;--smp:#ffe27a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--ink);color:var(--bone);font-family:Manrope,Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;font-feature-settings:"locl" 0}
+a{color:inherit}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;line-height:1;margin:0;letter-spacing:.01em;text-wrap:balance}
+.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+.smp{background:var(--smp);color:#1a1500;border-radius:4px;padding:0 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.nosmp .smp{background:none;color:inherit;padding:0}
+:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+
+/* демо лента */
+.stick{position:sticky;top:0;z-index:30}
+.demo{background:var(--smp);color:#1a1500;font-size:14px}
+.demo .wrap{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;padding:8px 0}
+.demo b{font-weight:800}.demo span{flex:1;min-width:200px}
+.demo a,.demo button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* хедър */
+.top{background:#0e0e10ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Oswald,sans-serif;font-weight:700;font-size:19px;letter-spacing:.08em;line-height:1;text-transform:uppercase}
+.logo small{display:block;font-size:10px;letter-spacing:.3em;color:var(--mute);font-weight:500;margin-bottom:3px}
+.mark{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff40;flex:none;object-fit:cover}
+.mark i{display:block;width:20px;height:16px;background:repeating-linear-gradient(90deg,#0e0e10 0 2px,transparent 2px 3px,#0e0e10 3px 4px,transparent 4px 7px)}
+nav{margin-left:auto;display:flex;gap:22px;font-size:15px;font-weight:600}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--bone)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;font-size:15px;border-radius:4px;padding:13px 22px;text-decoration:none;border:1.5px solid var(--bone);background:none;color:var(--bone);cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--bone);color:var(--ink)}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}.btn.p:hover{background:#b82d24;border-color:#b82d24;color:#fff}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.btn.s{padding:9px 16px;font-size:14px}
+
+/* хийро */
+.hero{padding:72px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin:0 0 20px}
+.eyebrow::before{content:"";display:inline-block;width:28px;height:8px;margin-right:12px;background:repeating-linear-gradient(135deg,var(--red) 0 5px,var(--bone) 5px 10px,var(--blue) 10px 15px,var(--bone) 15px 20px)}
+h1{font-size:clamp(52px,9vw,118px);font-weight:700;letter-spacing:-.01em;line-height:.92}
+h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:19px;color:#d6d0c5;max-width:520px;margin:26px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.next{margin-top:26px;font-size:15px;color:var(--mute)}
+.next b{color:var(--bone)}
+.next i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5ec26a;margin-right:8px}
+.code{justify-self:end;width:100%;max-width:400px}
+.bars{display:flex;align-items:stretch;height:300px;gap:0}
+.bars i{display:block;background:var(--bone)}
+.bars i.r{background:var(--red)}
+.code p{font-family:Oswald,sans-serif;font-weight:500;font-size:22px;letter-spacing:.34em;margin:12px 0 0;text-align:justify;text-align-last:justify}
+.strip{margin-top:64px;border-block:1px solid var(--line);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.strip .wrap{display:flex;gap:10px 36px;flex-wrap:wrap;padding:16px 0}
+.strip b{color:var(--bone)}
+
+section{padding:88px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+h2{font-size:clamp(36px,5vw,58px);font-weight:700}
+.sh p{margin:0;color:var(--mute);max-width:420px;font-size:16px}
+
+/* ценоразпис */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.price{display:flex;align-items:baseline;gap:12px;padding:17px 0;border-bottom:1px solid var(--line)}
+.price h3{font-size:24px;font-weight:600}
+.price .d{flex:1;border-bottom:1px dotted #ffffff40;transform:translateY(-5px)}
+.price .t{font-size:13px;color:var(--mute)}
+.price .e{font-family:Oswald,sans-serif;font-size:26px;font-weight:600}
+.price .l{font-size:13px;color:var(--mute);min-width:64px;text-align:right}
+
+/* букинг */
+#booking{background:var(--bone);color:var(--ink)}
+#booking .sh p{color:#5f5a52}
+.bk{display:grid;grid-template-columns:1fr 330px;gap:24px;align-items:start}
+.bk>*{min-width:0}
+.panel{background:#fff;border-radius:6px;padding:28px;border:1px solid #0000001a}
+.steps{display:flex;gap:8px;list-style:none;margin:0 0 26px;padding:0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.steps li{flex:1;padding-top:10px;border-top:3px solid #0000001f;color:#8b857b}
+.steps li.on{border-color:var(--red);color:var(--ink)}.steps li.done{border-color:var(--ink);color:var(--ink)}
+.q{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px;color:#5f5a52}
+.q+*{margin-bottom:26px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opt{font:inherit;text-align:left;background:#fff;border:1.5px solid #00000026;border-radius:4px;padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--ink)}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bone)}
+.opt b{font-weight:800;display:block}.opt small{font-size:13px;opacity:.65}
+.opt span:last-child{font-family:Oswald,sans-serif;font-size:21px;font-weight:600;white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:15px;font-weight:700;background:#fff;border:1.5px solid #00000026;border-radius:4px;padding:9px 14px;cursor:pointer;color:var(--ink);min-width:64px;text-align:center}
+.chip small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.chip:hover:not([disabled]){border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bone)}
+.chip[disabled]{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.days .chip{flex:none}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.times .chip{min-width:0;font-variant-numeric:tabular-nums}
+.empty{background:#f4f0e8;border-radius:4px;padding:16px;font-size:15px;color:#5f5a52}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #00000033;border-radius:4px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+.f{margin-bottom:16px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.err{color:#b3261e;font-size:13px;font-weight:700;margin-top:5px;min-height:0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+#booking .btn{border-color:var(--ink);color:var(--ink)}#booking .btn:hover{background:var(--ink);color:var(--bone)}
+#booking .btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.sum{background:var(--ink);color:var(--bone);border-radius:6px;padding:24px;position:sticky;top:130px}
+.sum h3{font-size:20px;margin-bottom:16px;letter-spacing:.06em}
+.sum dl{margin:0;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.sum dt{color:var(--mute)}.sum dd{margin:0;text-align:right;font-weight:700}
+.sum .tot{border:0;padding-top:16px;align-items:baseline}
+.sum .tot dd{font-family:Oswald,sans-serif;font-size:34px;font-weight:600}
+.sum p{font-size:13px;color:var(--mute);margin:10px 0 0}
+.ok{text-align:center;padding:16px 0}
+.ok .tick{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--bone);display:grid;place-items:center;font-size:30px;margin:0 auto 18px}
+.ok h3{font-size:34px;margin-bottom:10px}
+.ok p{color:#5f5a52;max-width:460px;margin:0 auto 22px}
+.ok .cta{justify-content:center}
+
+/* галерия */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ph{aspect-ratio:4/5;background:var(--coal);border-radius:4px;overflow:hidden;display:block}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.ph:hover img{transform:scale(1.04)}
+
+/* контакти */
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.loc dl{margin:0}
+.loc dt{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.loc dd{margin:0 0 26px;font-size:21px;font-weight:700}
+.loc dd a{text-decoration-thickness:1.5px;text-underline-offset:4px}
+.hours{width:100%;border-collapse:collapse;font-size:16px}
+.hours td{padding:11px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.hours tr.now td{color:var(--red)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:860px){
+  nav{display:none}.top .btn{margin-left:auto}
+  .stick{position:static}html{scroll-padding-top:16px}
+  .hero{padding-top:44px}.hero .wrap{grid-template-columns:1fr;gap:36px}
+  .code{justify-self:start;max-width:none}.bars{height:120px}.code p{font-size:16px}
+  section{padding:60px 0}
+  .prices,.loc,.bk{grid-template-columns:1fr}
+  .sum{position:static}.grid{grid-template-columns:repeat(3,1fr)}
+  .panel{padding:20px}.opts,.f2{grid-template-columns:1fr}
+  .price .t{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="stick">
+<div class="demo"><div class="wrap">
+  <span><b>Демо на новия сайт</b> · Жълтите полета са примерни. Попълват се с твоите данни.</span>
+  <a href="../index.html">← Всички материали</a>
+  <button type="button" data-toggle-smp>Скрий примерните полета</button>
+  <a href="../panel/index.html">Панел за бръснаря →</a>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><img class="mark" src="../img/logo.png" alt="" width="42" height="42"><span><small>Barbershop</small>Barcode</span></a>
+  <nav aria-label="Основна навигация"><a href="#prices">Цени</a><a href="#work">Работа</a><a href="#contact">Контакти</a></nav>
+  <a class="btn p s" href="#booking">Запази час</a>
+</div></header>
+</div>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Бръснарница · Пловдив</p>
+      <h1>Подстрижка<br>без <em>чакане.</em></h1>
+      <p class="lead">Избираш услуга, бръснар и час за по-малко от минута. Идваш, сядаш на стола и си готов.</p>
+      <div class="cta">
+        <a class="btn p" href="#booking">Запази час онлайн</a>
+        <a class="btn" href="tel:+359885333244">088 533 3244</a>
+      </div>
+      <p class="next" id="next"></p>
+    </div>
+    <div class="code" aria-hidden="true">
+      <div class="bars" id="bars"></div>
+      <p>+359885333244</p>
+    </div>
+  </div>
+  <div class="strip"><div class="wrap">
+    <span><b>бул. Македония 6</b>, Пловдив</span>
+    <span>Работим <b><span class="smp">пон–съб 10:00–19:00</span></b></span>
+    <span>Подстрижка от <b>13 €</b></span>
+  </div></div>
+</div>
+
+<section id="prices"><div class="wrap">
+  <div class="sh"><h2>Ценоразпис</h2><p>Цените са в евро и в лева. Плащаш на място след услугата.</p></div>
+  <div class="prices" id="prices-list"></div>
+</div></section>
+
+<section id="booking"><div class="wrap">
+  <div class="sh"><h2>Запази час</h2><p>Без регистрация и без предплащане. Получаваш потвърждение веднага.</p></div>
+  <div class="bk">
+    <div class="panel">
+      <ol class="steps" id="steps"><li>1 · Услуга</li><li>2 · Ден и час</li><li>3 · Твоите данни</li></ol>
+      <div id="stage" aria-live="polite"></div>
+    </div>
+    <aside class="sum" aria-label="Твоята резервация">
+      <h3>Твоят час</h3>
+      <dl id="sum"></dl>
+      <p>Плащане на място. Отказваш безплатно до <span class="smp">2 часа</span> преди часа.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="sh"><h2>Работата ни</h2><p>Последните снимки от <a href="https://www.instagram.com/barbershopbarcodebg/" target="_blank" rel="noopener">@barbershopbarcodebg</a>. Качваш в Instagram и сайтът се обновява сам.</p></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="contact" style="background:var(--coal)"><div class="wrap">
+  <div class="sh"><h2>Къде сме</h2></div>
+  <div class="loc">
+    <dl>
+      <dt>Адрес</dt><dd>бул. Македония 6, Пловдив 4000<br><a href="https://www.google.com/maps/search/?api=1&query=%D0%B1%D1%83%D0%BB.+%D0%9C%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%8F+6+%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2" target="_blank" rel="noopener" style="font-size:16px">Отвори в Google Maps</a></dd>
+      <dt>Телефон</dt><dd><a href="tel:+359885333244">+359 885 333 244</a></dd>
+      <dt>Instagram</dt><dd><a href="https://www.instagram.com/barbershopbarcodebg/" target="_blank" rel="noopener">@barbershopbarcodebg</a></dd>
+    </dl>
+    <div>
+      <dl><dt>Работно време <span class="smp">примерно</span></dt></dl>
+      <table class="hours" id="hours"></table>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Barbershop Barcode · бул. Македония 6, Пловдив</span><span>Демо версия. Резервациите не се изпращат никъде.</span></div></footer>
+
+<script src="../shared.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const eur = n => n + ' €';
+
+// баркод
+(function () {
+  const w = [3,1,2,1,1,4,1,2,3,1,1,2,4,1,2,1,3,1,1,2,1,4,2,1,1,3,1,2,2,1,4,1,1,2,3,1,2,1,1,3,2,1,4,1,2];
+  $('#bars').innerHTML = w.map((n, i) => i % 2 ? `<i style="flex:${n};background:none"></i>` : `<i style="flex:${n}"${i === 20 ? ' class="r"' : ''}></i>`).join('');
+})();
+
+// ценоразпис
+$('#prices-list').innerHTML = BC.SERVICES.map(s =>
+  `<div class="price"><h3>${s.name}</h3><span class="t"><span class="smp">${s.min} мин</span></span><span class="d"></span><span class="e">${eur(s.eur)}</span><span class="l">${s.bgn} лв</span></div>`).join('');
+
+// галерия
+$('#grid').innerHTML = Array.from({ length: 6 }, (_, i) => `<a class="ph" href="https://www.instagram.com/barbershopbarcodebg/" target="_blank" rel="noopener"><img src="../img/work-${i + 1}.jpg" alt="Подстрижка от Barbershop Barcode" loading="lazy" width="800" height="1000"></a>`).join('');
+
+// работно време
+(function () {
+  const today = new Date().getDay();
+  $('#hours').innerHTML = [1,2,3,4,5,6,0].map(d =>
+    `<tr${d === today ? ' class="now"' : ''}><td>${BC.DAYS[d][0].toUpperCase() + BC.DAYS[d].slice(1)}</td><td>${d ? BC.time(BC.OPEN) + '–' + BC.time(BC.CLOSE) : 'почивен ден'}</td></tr>`).join('');
+})();
+
+// ---------- записване ----------
+const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i); return BC.key(d); });
+const S = { step: 1, main: null, addons: new Set(), barber: 'any', date: null, slot: null, name: '', phone: '', note: '', done: null };
+const ids = () => S.main ? [S.main, ...S.addons] : [];
+const dur = () => BC.block(BC.total(ids()).min || 30);
+
+(function nextFree() {
+  for (const k of days) { const s = BC.slots(k, 30, 'any')[0]; if (s) { S.date = k; $('#next').innerHTML = `<i></i>Най-близък свободен час: <b>${BC.dayLabel(k)} в ${BC.time(s.start)}</b>`; return; } }
+  S.date = days[0];
+})();
+
+function render() {
+  document.querySelectorAll('#steps li').forEach((li, i) => { li.className = S.done ? 'done' : i + 1 === S.step ? 'on' : i + 1 < S.step ? 'done' : ''; });
+  const st = $('#stage');
+  if (S.done) return st.innerHTML = done(), sum();
+  st.innerHTML = [step1, step2, step3][S.step - 1]();
+  sum();
+}
+
+function step1() {
+  const mains = BC.SERVICES.filter(s => s.main), adds = BC.SERVICES.filter(s => !s.main);
+  const o = s => `<button type="button" class="opt" data-svc="${s.id}" aria-pressed="${s.main ? S.main === s.id : S.addons.has(s.id)}"><span><b>${s.name}</b><small>${s.min} мин</small></span><span>${eur(s.eur)}</span></button>`;
+  return `<p class="q">Какво ще правим?</p><div class="opts">${mains.map(o).join('')}</div>
+    <p class="q">Добави към часа <span style="font-weight:600;text-transform:none;letter-spacing:0">(по желание)</span></p><div class="opts">${adds.map(o).join('')}</div>
+    <div class="nav"><span></span><button type="button" class="btn p" data-go="2" ${S.main ? '' : 'disabled'}>Избери ден и час</button></div>`;
+}
+
+function step2() {
+  const d = dur();
+  const list = BC.slots(S.date, d, S.barber);
+  if (S.slot && !list.some(s => s.start === S.slot.start)) S.slot = null;
+  if (S.slot) S.slot = list.find(s => s.start === S.slot.start);
+  const b = [{ id: 'any', name: 'Без значение' }, ...BC.BARBERS];
+  return `<p class="q">При кого?</p><div class="chips">${b.map(x => `<button type="button" class="chip" data-barber="${x.id}" aria-pressed="${S.barber === x.id}">${x.id === 'any' ? x.name : `<span class="smp">${x.name}</span>`}</button>`).join('')}</div>
+    <p class="q">Кой ден?</p><div class="days">${days.map(k => { const dt = BC.parse(k); const free = BC.slots(k, d, S.barber).length;
+      return `<button type="button" class="chip" data-date="${k}" aria-pressed="${S.date === k}" ${free ? '' : 'disabled'} aria-label="${BC.dayLabel(k)}"><small>${k === days[0] ? 'днес' : BC.DAYS_S[dt.getDay()]}</small>${dt.getDate()}.${String(dt.getMonth() + 1).padStart(2, '0')}</button>`; }).join('')}</div>
+    <p class="q">В колко часа? <span style="font-weight:600;text-transform:none;letter-spacing:0">· ${BC.dayLabel(S.date)}</span></p>
+    ${list.length ? `<div class="times">${list.map(s => `<button type="button" class="chip" data-slot="${s.start}" aria-pressed="${!!S.slot && S.slot.start === s.start}">${BC.time(s.start)}</button>`).join('')}</div>`
+      : `<p class="empty">Няма свободни часове за този ден. Избери друг ден или друг бръснар.</p>`}
+    <div class="nav"><button type="button" class="btn" data-go="1">Назад</button><button type="button" class="btn p" data-go="3" ${S.slot ? '' : 'disabled'}>Продължи</button></div>`;
+}
+
+function step3() {
+  return `<form id="form" novalidate>
+    <div class="f2"><div class="f"><label for="name">Име</label><input id="name" autocomplete="given-name" value="${BC.esc(S.name)}"><div class="err" id="e-name"></div></div>
+    <div class="f"><label for="phone">Телефон</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="088 123 4567" value="${BC.esc(S.phone)}"><div class="err" id="e-phone"></div></div></div>
+    <div class="f"><label for="note">Бележка за бръснаря (по желание)</label><textarea id="note" rows="2" placeholder="Напр. нисък фейд, оставям дължината отгоре">${BC.esc(S.note)}</textarea></div>
+    <div class="nav"><button type="button" class="btn" data-go="2">Назад</button><button class="btn p">Потвърди часа</button></div>
+  </form>`;
+}
+
+function done() {
+  const b = S.done;
+  return `<div class="ok"><div class="tick">✓</div><h3>Часът е запазен</h3>
+    <p>${BC.esc(b.name)}, чакаме те <b>${BC.dayLabel(b.date)} в ${BC.time(b.start)}</b> на бул. Македония 6. Ще получиш SMS с напомняне <span class="smp">2 часа</span> преди часа.</p>
+    <div class="cta"><button type="button" class="btn" id="ics">Добави в календара</button><a class="btn p" href="../panel/index.html">Виж го в панела на бръснаря →</a></div>
+    <p style="margin-top:22px;font-size:14px"><button type="button" class="btn s" id="again">Запази още един час</button></p></div>`;
+}
+
+function sum() {
+  const t = BC.total(ids()), b = S.done;
+  const who = S.slot ? BC.barber(S.slot.barber).name : S.barber === 'any' ? 'Без значение' : BC.barber(S.barber).name;
+  const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  $('#sum').innerHTML = row('Услуга', ids().length ? ids().map(i => BC.svc(i).name).join('<br>') : '—')
+    + row('Времетраене', ids().length ? t.min + ' мин' : '—')
+    + row('Бръснар', S.main ? who : '—')
+    + row('Кога', (b || S.slot) ? BC.dayLabel(S.date, true) + '<br>' + BC.time((b || S.slot).start) : '—')
+    + `<div class="tot"><dt>Общо</dt><dd>${eur(t.eur)}</dd></div>`;
+}
+
+$('#stage').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.svc) { const s = BC.svc(t.dataset.svc); if (s.main) S.main = S.main === s.id ? null : s.id; else S.addons.has(s.id) ? S.addons.delete(s.id) : S.addons.add(s.id); S.slot = null; }
+  else if (t.dataset.barber) { S.barber = t.dataset.barber; if (!BC.slots(S.date, dur(), S.barber).length) S.date = days.find(k => BC.slots(k, dur(), S.barber).length) || S.date; }
+  else if (t.dataset.date) { S.date = t.dataset.date; S.slot = null; }
+  else if (t.dataset.slot) S.slot = BC.slots(S.date, dur(), S.barber).find(s => s.start === +t.dataset.slot);
+  else if (t.dataset.go) { keep(); S.step = +t.dataset.go; if (S.step === 2 && !BC.slots(S.date, dur(), S.barber).length) S.date = days.find(k => BC.slots(k, dur(), S.barber).length) || S.date; }
+  else if (t.id === 'again') { Object.assign(S, { step: 1, main: null, addons: new Set(), slot: null, done: null, note: '' }); }
+  else if (t.id === 'ics') return ics();
+  else return;
+  render();
+});
+function keep() { if ($('#name')) { S.name = $('#name').value.trim(); S.phone = $('#phone').value.trim(); S.note = $('#note').value.trim(); } }
+
+$('#stage').addEventListener('submit', e => {
+  e.preventDefault(); keep();
+  const okN = S.name.length >= 2, okP = S.phone.replace(/\D/g, '').length >= 9;
+  $('#e-name').textContent = okN ? '' : 'Напиши името си, за да знаем кого чакаме.';
+  $('#e-phone').textContent = okP ? '' : 'Напиши телефон с поне 9 цифри, напр. 088 123 4567.';
+  if (!okN) return $('#name').focus(); if (!okP) return $('#phone').focus();
+  if (!BC.isFree(S.date, S.slot.barber, S.slot.start, dur())) { S.slot = null; S.step = 2; return render(); }
+  S.done = BC.add({ date: S.date, start: S.slot.start, dur: dur(), barber: S.slot.barber, services: ids(), name: S.name, phone: S.phone, note: S.note, status: 'new', source: 'online' });
+  render(); $('#booking').scrollIntoView();
+});
+
+function ics() {
+  const b = S.done, d = b.date.replace(/-/g, ''), f = m => d + 'T' + BC.time(m).replace(':', '') + '00';
+  const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Barbershop Barcode//BG', 'BEGIN:VEVENT', 'UID:' + b.id + '@barcode-demo', 'DTSTART:' + f(b.start), 'DTEND:' + f(b.start + b.dur),
+    'SUMMARY:Barbershop Barcode – ' + b.services.map(i => BC.svc(i).name).join(' + '), 'LOCATION:бул. Македония 6\\, Пловдив', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = 'barcode-chas.ics'; a.click();
+}
+
+render();
+</script>
+</body>
+</html>
