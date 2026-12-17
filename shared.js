@@ -114,7 +114,7 @@
   }
   function reset() { try { localStorage.removeItem('bc_bookings'); localStorage.removeItem('bc_status'); } catch (e) { } }
 
-  // Лента „демо“: скриване на жълтите примерни полета
+  // Лента „демо“: скриване на примерните полета
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-toggle-smp]'); if (!t) return;
     const off = document.body.classList.toggle('nosmp');

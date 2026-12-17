@@ -9,15 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0e0e10;--bone:#f1ece3;--paper:#f7f4ee;--mute:#6c665d;--red:#d4392e;--line:#0000001f;--smp:#ffe27a;--row:46px}
+:root{--ink:#0e0e10;--bone:#f1ece3;--paper:#f7f4ee;--mute:#6c665d;--red:#d4392e;--line:#0000001f;--smp:#b9ff4d;--row:46px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;font-feature-settings:"locl" 0}
 h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;line-height:1.05;margin:0;letter-spacing:.02em}
 .wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
-.smp{background:var(--smp);color:#1a1500;border-radius:4px;padding:0 5px}
+.smp{background:var(--smp);color:#0f1115;border-radius:4px;padding:0 5px}
 .nosmp .smp{background:none;padding:0}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.demo{background:var(--smp);color:#1a1500;font-size:14px}
+.demo{background:var(--smp);color:#0f1115;font-size:14px}
+.demo .by{display:inline-flex;align-items:center;gap:7px;font:800 15px Manrope,sans-serif;letter-spacing:-.02em;text-decoration:none}.demo .by img{border-radius:5px;box-shadow:0 0 0 1.5px #0f1115}
+.demo{font-family:Inter,Manrope,sans-serif}
 .demo .wrap{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;padding:8px 0}
 .demo span{flex:1;min-width:200px}.demo b{font-weight:800}
 .demo a,.demo button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -106,6 +108,7 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 </head>
 <body>
 <div class="demo"><div class="wrap">
+  <a class="by" href="https://poveche.digital/" target="_blank" rel="noopener"><img src="../brand/poveche-icon.svg" alt="" width="20" height="20">poveche</a>
   <span><b>Демо на панела</b> · Часовете са примерни. Резервация, направена в демото на сайта, се появява тук.</span>
   <a href="../index.html">← Всички материали</a>
   <button type="button" data-toggle-smp>Скрий примерните полета</button>
@@ -113,7 +116,7 @@ dialog .act{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 </div></div>
 
 <header><div class="wrap">
-  <div class="logo">Barcode<small>Панел</small></div>
+  <div class="logo">Barcode<small>Панел · изграден от poveche</small></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-tab="cal">График</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="svc">Услуги</button>
